@@ -16,6 +16,10 @@ the full launch. It reads the existing Qualflare public API; nothing about the p
 5. Open a pull request on that repo whose branch has a Qualflare launch → a **Qualflare panel**
    appears in the PR sidebar.
 
+Links and tokens are saved on the computer where you add them. If you use the extension on more
+than one computer, add your links on each. If you are updating from a version that synced them and a
+link is missing on one of your computers, add it again there.
+
 ## How it works
 
 - `content.js` (on `github.com/*/pull/*`) reads the PR's repo, **branch**, and head SHA, then asks
@@ -26,6 +30,18 @@ the full launch. It reads the existing Qualflare public API; nothing about the p
   public projects), then the most-recent commit's launches for that branch are aggregated. (Branch,
   not head SHA, because GitHub Actions stamps launches with the *merge* commit, not the PR head.)
 - Health math mirrors Qualflare's public metrics logic (`src/lib/metrics.js`).
+
+## Development
+
+No build step and no dependencies. With Node 22 or newer:
+
+```sh
+npm test                 # the tests, run by Node's own test runner
+npm run check-manifest   # compares the manifest's access with scripts/manifest-access.json
+```
+
+If you change the permissions, host permissions or content-script matches in `manifest.json`, make
+the same change in `scripts/manifest-access.json`, or the check fails.
 
 ## Known limitations
 
@@ -42,6 +58,6 @@ the full launch. It reads the existing Qualflare public API; nothing about the p
 
 ## Privacy
 
-See [PRIVACY.md](./PRIVACY.md). The extension stores your repo links and token locally
-(`chrome.storage.sync`) and talks only to `api.qualflare.com` — no tracking, analytics, or
+See [PRIVACY.md](./PRIVACY.md). The extension stores your repo links and token on this
+computer (`chrome.storage.local`) and talks only to `api.qualflare.com` — no tracking, analytics, or
 third-party servers.

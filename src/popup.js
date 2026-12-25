@@ -1,4 +1,6 @@
-// Settings popup — manage GitHub-repo → Qualflare-project links in chrome.storage.sync.
+// Settings popup — manage GitHub-repo → Qualflare-project links kept on this computer.
+import { getMappings, saveMappings } from './lib/storage.js';
+
 const listEl = document.getElementById('list');
 const form = document.getElementById('add');
 const tokenRow = document.getElementById('tokenRow');
@@ -6,11 +8,6 @@ const slugRow = document.getElementById('slugRow');
 
 // Repo keys are stored lowercased so they match the content script's URL-derived key.
 const normRepo = (s) => s.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '').toLowerCase();
-
-async function getMappings() {
-  const { mappings = {} } = await chrome.storage.sync.get('mappings');
-  return mappings;
-}
 
 async function render() {
   const mappings = await getMappings();
@@ -31,7 +28,7 @@ async function render() {
     li.querySelector('.del').addEventListener('click', async () => {
       const next = await getMappings();
       delete next[repo];
-      await chrome.storage.sync.set({ mappings: next });
+      await saveMappings(next);
       render();
     });
     listEl.appendChild(li);
@@ -66,7 +63,7 @@ form.addEventListener('submit', async (e) => {
 
   const mappings = await getMappings();
   mappings[repo] = entry;
-  await chrome.storage.sync.set({ mappings });
+  await saveMappings(mappings);
   form.reset();
   tokenRow.hidden = false;
   slugRow.hidden = true;

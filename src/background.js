@@ -4,11 +4,14 @@
 // host_permissions for api.qualflare.com — bypasses CORS entirely. So ALL network
 // calls live here; the content script only messages us.
 
+import { selectLaunches } from './lib/select.js';
+import { getMappings } from './lib/storage.js';
+
 const API = 'https://api.qualflare.com';
 
 // --- storage --------------------------------------------------------------
 async function getMapping(repo) {
-  const { mappings = {} } = await chrome.storage.sync.get('mappings');
+  const mappings = await getMappings();
   // Popup stores keys lowercased; the content script sends the URL-canonical case.
   return mappings[repo.toLowerCase()] || null;
 }
@@ -36,31 +39,6 @@ async function fetchLaunchesPublic(slug) {
 function normalizeList(json) {
   if (Array.isArray(json)) return json;
   return json?.data ?? json?.items ?? json?.launches ?? json?.results ?? [];
-}
-
-// --- matching -------------------------------------------------------------
-// Pick the launches that belong to this PR. Branch is the reliable key (GitHub
-// Actions stamps launches with the merge SHA, not the PR head), so: exact-branch
-// match, then prefer the commit group that matches the PR head SHA if present,
-// else the most-recent commit's launches.
-function selectLaunches(launches, branch, sha) {
-  const onBranch = launches.filter((l) => (l.branch || '') === branch);
-  if (!onBranch.length) return { launches: [], commit: null };
-
-  const shaMatch = sha
-    ? onBranch.filter(
-        (l) => l.commit && (l.commit === sha || l.commit.startsWith(sha) || sha.startsWith(l.commit)),
-      )
-    : [];
-  if (shaMatch.length) return { launches: shaMatch, commit: shaMatch[0].commit };
-
-  // Most recent first, then group by that top launch's commit.
-  const sorted = [...onBranch].sort(
-    (a, b) => new Date(b.createdAt || b.startedAt || 0) - new Date(a.createdAt || a.startedAt || 0),
-  );
-  const topCommit = sorted[0].commit;
-  const group = topCommit ? sorted.filter((l) => l.commit === topCommit) : [sorted[0]];
-  return { launches: group, commit: topCommit || null };
 }
 
 // --- main handler ---------------------------------------------------------
@@ -110,3 +88,6 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     return true; // async response
   }
 });
+
+// Move links saved by an earlier version as soon as the extension is updated.
+chrome.runtime.onInstalled.addListener(() => { getMappings(); });
