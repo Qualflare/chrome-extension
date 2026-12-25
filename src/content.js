@@ -74,7 +74,29 @@ const FLAME_SVG =
   '<path fill="#B8A1FF" d="M230.71 452.54C230.41 450.84 230.15 449.16 229.93 447.5C229.38 443.35 229.15 437.68 229.21 431.7C229.3 422.09 230.12 411.68 231.47 405.5C237 380.16 246.98 362.15 268.89 338C281.88 323.67 291.44 311.67 298.82 300.14C304.71 290.93 309.21 282.02 312.96 272.46C313.46 271.18 313.93 269.95 314.37 268.78C315.95 264.69 317.23 260.93 318 258C318.64 255.52 318.73 254.75 319.5 252C319.78 251.01 320.25 249.5 320.5 248.5C319.87 252.16 320.44 251.77 320.64 251.97C320.93 252.26 326.21 247.33 332.36 241C348.81 224.09 357.1 209.34 360.93 190.13C363.71 176.23 364.31 166.72 363.03 156.63C362.42 151.75 362.19 147.48 362.53 147.14C363.84 145.82 388.7 172.59 394.9 182C406.44 199.52 415.06 220.55 418.68 240C420.83 251.53 421.1 279.36 419.15 288.5C415.97 303.42 408.8 320.99 401.31 332.19C385.64 355.61 375.44 364.69 319.57 404.92C291.23 425.32 279.24 437.49 269.97 455.21C261.69 471.06 259.03 481.31 258.3 500.25C257.81 512.97 257.51 514.99 256.11 514.91C255.23 514.86 250.35 513.32 245.29 511.49C243.33 510.78 241.38 510.04 239.45 509.27C241.06 509.9 242.68 510.5 244.31 511.07C252.98 514.13 256 514.63 256 513C256 512.45 254.49 509.87 252.66 507.25C248.64 501.55 244.91 494.82 241.65 487.58C236.78 476.6 232.75 463.79 230.71 452.54ZM144.22 422.49C155.17 444.25 170.73 463.67 189.31 479.34C167.98 461.48 150.98 438.97 139.81 413.45C141.06 416.14 142.51 419.08 144.22 422.49Z"/>' +
   '</svg>';
 
-// verdict icons (Octicon-style, currentColor).
+// verdict icons (Octicon-style, currentColor). The path of `failed` is the x icon of GitHub Octicons
+// (https://github.com/primer/octicons), under this licence:
+// MIT License
+//
+// Copyright (c) 2026 GitHub Inc.
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
 const ICONS = {
   passed: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-6.5 6.5a.75.75 0 0 1-1.06 0L2.72 8.28a.75.75 0 1 1 1.06-1.06l2.97 2.97 5.97-5.97a.75.75 0 0 1 1.06 0Z"/></svg>',
   failed: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/></svg>',
