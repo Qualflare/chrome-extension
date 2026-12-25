@@ -1,0 +1,7 @@
+{
+  "permissions": ["storage"],
+  "optional_permissions": [],
+  "host_permissions": ["https://api.qualflare.com/*"],
+  "optional_host_permissions": [],
+  "content_script_matches": ["https://github.com/*/pull/*"]
+}

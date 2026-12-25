@@ -39,13 +39,13 @@
         display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
         text-transform: uppercase; color: var(--muted); margin: 12px 0 4px;
       }
-      input[type="text"] {
+      input[type="text"], input[type="password"] {
         width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 7px;
         background: transparent; color: inherit; font: inherit; transition: box-shadow 0.12s, border-color 0.12s;
       }
-      input[type="text"]::placeholder { color: var(--muted); opacity: 0.7; }
+      input[type="text"]::placeholder, input[type="password"]::placeholder { color: var(--muted); opacity: 0.7; }
       input#token, input#slug, input#repo { font-family: var(--mono); font-size: 12px; }
-      input[type="text"]:focus {
+      input[type="text"]:focus, input[type="password"]:focus {
         outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
       }
 
@@ -105,7 +105,7 @@
 
       <div id="tokenRow">
         <label class="lbl" for="token">Qualflare API token</label>
-        <input id="token" name="token" type="text" placeholder="qf_…" autocomplete="off" />
+        <input id="token" name="token" type="password" placeholder="qf_…" autocomplete="off" />
       </div>
       <div id="slugRow" hidden>
         <label class="lbl" for="slug">Public project slug</label>
@@ -119,6 +119,6 @@
     <h2>Linked repos</h2>
     <ul id="list"><li class="empty">No repos linked yet — add one above.</li></ul>
 
-    <script src="popup.js"></script>
+    <script type="module" src="popup.js"></script>
   </body>
 </html>

@@ -1,15 +1,18 @@
 # Privacy Policy — Qualflare for GitHub
 
-**Last updated: 2026-07-23**
+**Last updated: 2026-12-25**
 
 This extension is designed to collect as little as possible.
 
 ## What it stores
 
 - The **GitHub repo → Qualflare project** links you create, and the **Qualflare API token or public
-  project slug** you enter, are stored **locally in your browser** via `chrome.storage.sync`
-  (synced across your Chrome profile by Google, not by us). They are never sent to any server we
-  operate.
+  project slug** you enter, are stored **on this computer, in this browser profile**
+  (`chrome.storage.local`). They are not synced to your other browsers or computers. The token is
+  sent only to the Qualflare API, as described below.
+- Earlier versions used `chrome.storage.sync`, which Chrome copies to the other browsers signed in
+  to the same profile. After the update the extension moves your links to this computer and removes
+  the synced copy.
 
 ## What it sends, and where
 
@@ -22,7 +25,7 @@ This extension is designed to collect as little as possible.
 
 ## Permissions
 
-- `storage` — to save your repo links and token locally.
+- `storage` — to save your repo links and token on this computer.
 - `host_permissions: https://api.qualflare.com/*` — to fetch test data from the Qualflare API.
 - Content script on `github.com/*/pull/*` — to read the current PR's repo/branch and render the panel.
 

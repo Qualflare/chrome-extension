@@ -1,0 +1,9 @@
+{
+  "name": "qualflare-for-github",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check-manifest": "node scripts/check-manifest.js"
+  }
+}
